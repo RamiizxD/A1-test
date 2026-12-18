@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English with Ramiz</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2a24;--mut:#66726b;--ac:#0f7a4f;--ac2:#e3f2ea;--bd:#d9d5c8;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--card:#1a241f;--tx:#eaf1ed;--mut:#9aaba2;--ac:#3fbf88;--ac2:#1f3a2f;--bd:#2d3b34;--bad:#f2837c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111815;--card:#1a241f;--tx:#eaf1ed;--mut:#9aaba2;--ac:#3fbf88;--ac2:#1f3a2f;--bd:#2d3b34;--bad:#f2837c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{padding:18px 16px;text-align:center;font-weight:700;font-size:22px;color:var(--ac);letter-spacing:.3px}
+main{max-width:640px;margin:0 auto;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px}
+h1,h2{margin:0 0 10px;line-height:1.25}h1{font-size:26px}h2{font-size:20px}
+p{margin:0 0 12px}.mut{color:var(--mut);font-size:15px}
+input[type=text],input[type=password]{width:100%;font:inherit;padding:14px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:14px 20px;background:var(--ac);color:#fff;width:100%;margin-top:12px}
+button.sec{background:var(--ac2);color:var(--ac)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:2px solid var(--bd);margin-top:10px;font-weight:500}
+.opt.sel{border-color:var(--ac);background:var(--ac2)}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:4px 0 16px}.bar i{display:block;height:100%;background:var(--ac)}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.read{background:var(--bg);border-left:4px solid var(--ac);padding:12px 14px;border-radius:8px;margin-bottom:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mut);font-weight:600}
+.err{color:var(--bad);font-size:15px}
+</style>
+</head>
+<body>
+<header>📘 English with Ramiz</header>
+<main id="app"></main>
+<script>
+// Each question: [section, text, [correct, wrong, wrong], extra]  (options are shuffled on screen)
+// extra: {r:"reading passage"} or {a:"audio script"}
+var P1="Hassan is a driver in Khartoum. He gets up at five o’clock and drives a minibus from Bahri to Omdurman. The minibus has fourteen seats, but today there are sixteen people, so two people stand. Hassan has lunch at one o’clock with his friend Omer. He does not eat meat today because it is expensive. After work he buys bread and beans and goes home. On Friday he does not work.";
+var P2="Amna is a cleaner. She works in an office in Bahri from Sunday to Thursday. She starts at seven o’clock, before the manager comes at eight. First she cleans the floor, then the windows, and last the toilets. She does not work on Friday because the office is closed. Every month she gets 90,000 pounds, and she pays 40,000 for her house. Next month she wants to buy a small fridge.";
+var P3="Hello Khalid. The light in my kitchen does not work. Please come on Wednesday afternoon, not in the morning, because I am at the market in the morning. My house is near the big mosque in Omdurman, next to the pharmacy. The door is green. Please call me when you arrive. Thank you. Ibrahim";
+var Q=[
+["Grammar","My name ___ Ahmed.",["is","am","are"]],
+["Grammar","I ___ a driver.",["am","is","are"]],
+["Grammar","Fatima ___ in Omdurman.",["lives","live","living"]],
+["Grammar","They ___ not at work today.",["are","is","am"]],
+["Grammar","___ you have a car?",["Do","Does","Are"]],
+["Grammar","There ___ two buckets in the room.",["are","is","am"]],
+["Grammar","Mohamed ___ the car every morning.",["washes","wash","washing"]],
+["Grammar","This is ___ electrician. He is my friend.",["an","a","the a"]],
+["Grammar","Where ___ you from?",["are","is","do"]],
+["Grammar","We ___ work on Friday.",["don’t","doesn’t","isn’t"]],
+["Vocabulary","You clean the floor with a ___.",["mop","steering wheel","wire"]],
+["Vocabulary","A driver uses a ___ to turn the car.",["steering wheel","broom","ladder"]],
+["Vocabulary","An electrician fixes ___.",["wires","bread","shoes"]],
+["Vocabulary","The opposite of “hot” is ___.",["cold","big","fast"]],
+["Vocabulary","The day after Monday is ___.",["Tuesday","Sunday","Friday"]],
+["Vocabulary","“How much is this?” asks about the ___.",["price","colour","name"]],
+["Vocabulary","You get ___ for your work.",["money","water","a chair"]],
+["Vocabulary","“Fifteen” is the number ___.",["15","50","5"]],
+["Reading","Why do two people stand on Hassan’s minibus?",["The minibus has only fourteen seats.","The seats are dirty.","Hassan is late."],{r:P1}],
+["Reading","What does Hassan buy after work?",["Bread and beans","Meat","A new minibus"],{r:P1}],
+["Reading","What does Amna clean first?",["The floor","The windows","The toilets"],{r:P2}],
+["Reading","What does Amna want to buy next month?",["A small fridge","A house","A phone"],{r:P2}],
+["Reading","When can Khalid come to Ibrahim’s house?",["Wednesday afternoon","Wednesday morning","Thursday afternoon"],{r:P3}],
+["Reading","Which house is Ibrahim’s?",["Near the mosque, next to the pharmacy, with a green door","Near the market, with a blue door","Next to the mosque, with a green car"],{r:P3}],
+["Listening","What is Omer’s job now?",["Electrician","Driver","Cleaner"],{a:"Hello, my name is Omer. I am thirty years old and I live in Omdurman. I was a driver before, but now I am an electrician. I work every day, but not on Friday."}],
+["Listening","What time does the bus to Kassala leave?",["8:30","7:00","7:30"],{a:"Attention please. The bus to Kassala does not leave at seven o’clock today. It leaves at half past eight, because the road is closed. Please wait at gate number four. The ticket costs five thousand pounds."}],
+["Listening","What must Fatima NOT clean today?",["The garden","The kitchen","The bathroom"],{a:"Fatima, please clean the kitchen first. After that, clean the bathroom and the two bedrooms. Do not clean the garden today, because it is very hot. You can go home at two o’clock."}],
+["Listening","How many children does he have?",["Five","Three","Two"],{a:"I have a big family. I have three sons and two daughters. My oldest son is a taxi driver, and my youngest daughter is at school. My wife works in a hospital."}],
+["Listening","What time does the market open on Friday?",["At 2:00","At 8:00","At 9:00"],{a:"Good morning. The market is open from eight in the morning to nine at night. But on Friday it opens late, at two o’clock. Tomatoes are two thousand pounds a kilo, and onions are one thousand five hundred."}],
+["Listening","When should Khalid come to the house?",["Tuesday after 6:00","Monday after 6:00","Tuesday before 5:00"],{a:"Khalid, this is Ibrahim. My car does not start. Please come to my house on Tuesday, not on Monday. I am at work until five o’clock, so come after six. My house is near the green mosque."}]
+];
+var ENDPOINT="<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English with Ramiz</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2a24;--mut:#66726b;--ac:#0f7a4f;--ac2:#e3f2ea;--bd:#d9d5c8;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--card:#1a241f;--tx:#eaf1ed;--mut:#9aaba2;--ac:#3fbf88;--ac2:#1f3a2f;--bd:#2d3b34;--bad:#f2837c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111815;--card:#1a241f;--tx:#eaf1ed;--mut:#9aaba2;--ac:#3fbf88;--ac2:#1f3a2f;--bd:#2d3b34;--bad:#f2837c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{padding:18px 16px;text-align:center;font-weight:700;font-size:22px;color:var(--ac);letter-spacing:.3px}
+main{max-width:640px;margin:0 auto;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px}
+h1,h2{margin:0 0 10px;line-height:1.25}h1{font-size:26px}h2{font-size:20px}
+p{margin:0 0 12px}.mut{color:var(--mut);font-size:15px}
+input[type=text],input[type=password]{width:100%;font:inherit;padding:14px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:14px 20px;background:var(--ac);color:#fff;width:100%;margin-top:12px}
+button.sec{background:var(--ac2);color:var(--ac)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:2px solid var(--bd);margin-top:10px;font-weight:500}
+.opt.sel{border-color:var(--ac);background:var(--ac2)}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:4px 0 16px}.bar i{display:block;height:100%;background:var(--ac)}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.read{background:var(--bg);border-left:4px solid var(--ac);padding:12px 14px;border-radius:8px;margin-bottom:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mut);font-weight:600}
+.err{color:var(--bad);font-size:15px}
+</style>
+</head>
+<body>
+<header>📘 English with Ramiz</header>
+<main id="app"></main>
+<script>
+// Each question: [section, text, [correct, wrong, wrong], extra]  (options are shuffled on screen)
+// extra: {r:"reading passage"} or {a:"audio script"}
+var P1="Hassan is a driver in Khartoum. He gets up at five o’clock and drives a minibus from Bahri to Omdurman. The minibus has fourteen seats, but today there are sixteen people, so two people stand. Hassan has lunch at one o’clock with his friend Omer. He does not eat meat today because it is expensive. After work he buys bread and beans and goes home. On Friday he does not work.";
+var P2="Amna is a cleaner. She works in an office in Bahri from Sunday to Thursday. She starts at seven o’clock, before the manager comes at eight. First she cleans the floor, then the windows, and last the toilets. She does not work on Friday because the office is closed. Every month she gets 90,000 pounds, and she pays 40,000 for her house. Next month she wants to buy a small fridge.";
+var P3="Hello Khalid. The light in my kitchen does not work. Please come on Wednesday afternoon, not in the morning, because I am at the market in the morning. My house is near the big mosque in Omdurman, next to the pharmacy. The door is green. Please call me when you arrive. Thank you. Ibrahim";
+var Q=[
+["Grammar","My name ___ Ahmed.",["is","am","are"]],
+["Grammar","I ___ a driver.",["am","is","are"]],
+["Grammar","Fatima ___ in Omdurman.",["lives","live","living"]],
+["Grammar","They ___ not at work today.",["are","is","am"]],
+["Grammar","___ you have a car?",["Do","Does","Are"]],
+["Grammar","There ___ two buckets in the room.",["are","is","am"]],
+["Grammar","Mohamed ___ the car every morning.",["washes","wash","washing"]],
+["Grammar","This is ___ electrician. He is my friend.",["an","a","the a"]],
+["Grammar","Where ___ you from?",["are","is","do"]],
+["Grammar","We ___ work on Friday.",["don’t","doesn’t","isn’t"]],
+["Vocabulary","You clean the floor with a ___.",["mop","steering wheel","wire"]],
+["Vocabulary","A driver uses a ___ to turn the car.",["steering wheel","broom","ladder"]],
+["Vocabulary","An electrician fixes ___.",["wires","bread","shoes"]],
+["Vocabulary","The opposite of “hot” is ___.",["cold","big","fast"]],
+["Vocabulary","The day after Monday is ___.",["Tuesday","Sunday","Friday"]],
+["Vocabulary","“How much is this?” asks about the ___.",["price","colour","name"]],
+["Vocabulary","You get ___ for your work.",["money","water","a chair"]],
+["Vocabulary","“Fifteen” is the number ___.",["15","50","5"]],
+["Reading","Why do two people stand on Hassan’s minibus?",["The minibus has only fourteen seats.","The seats are dirty.","Hassan is late."],{r:P1}],
+["Reading","What does Hassan buy after work?",["Bread and beans","Meat","A new minibus"],{r:P1}],
+["Reading","What does Amna clean first?",["The floor","The windows","The toilets"],{r:P2}],
+["Reading","What does Amna want to buy next month?",["A small fridge","A house","A phone"],{r:P2}],
+["Reading","When can Khalid come to Ibrahim’s house?",["Wednesday afternoon","Wednesday morning","Thursday afternoon"],{r:P3}],
+["Reading","Which house is Ibrahim’s?",["Near the mosque, next to the pharmacy, with a green door","Near the market, with a blue door","Next to the mosque, with a green car"],{r:P3}],
+["Listening","What is Omer’s job now?",["Electrician","Driver","Cleaner"],{a:"Hello, my name is Omer. I am thirty years old and I live in Omdurman. I was a driver before, but now I am an electrician. I work every day, but not on Friday."}],
+["Listening","What time does the bus to Kassala leave?",["8:30","7:00","7:30"],{a:"Attention please. The bus to Kassala does not leave at seven o’clock today. It leaves at half past eight, because the road is closed. Please wait at gate number four. The ticket costs five thousand pounds."}],
+["Listening","What must Fatima NOT clean today?",["The garden","The kitchen","The bathroom"],{a:"Fatima, please clean the kitchen first. After that, clean the bathroom and the two bedrooms. Do not clean the garden today, because it is very hot. You can go home at two o’clock."}],
+["Listening","How many children does he have?",["Five","Three","Two"],{a:"I have a big family. I have three sons and two daughters. My oldest son is a taxi driver, and my youngest daughter is at school. My wife works in a hospital."}],
+["Listening","What time does the market open on Friday?",["At 2:00","At 8:00","At 9:00"],{a:"Good morning. The market is open from eight in the morning to nine at night. But on Friday it opens late, at two o’clock. Tomatoes are two thousand pounds a kilo, and onions are one thousand five hundred."}],
+["Listening","When should Khalid come to the house?",["Tuesday after 6:00","Monday after 6:00","Tuesday before 5:00"],{a:"Khalid, this is Ibrahim. My car does not start. Please come to my house on Tuesday, not on Monday. I am at work until five o’clock, so come after six. My house is near the green mosque."}]
+];
+var ENDPOINT="PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+var app=document.getElementById("app");
+var S={name:"",order:[],i:0,ans:[],plays:0};
+function el(h){app.innerHTML=h}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function route(){location.hash==="#admin"?admin():home()}
+window.addEventListener("hashchange",route);
+
+function home(){
+  el('<div class="card"><h1>Welcome! 👋</h1><p>This is a short English test (30 questions). It has grammar, vocabulary, reading and listening.</p><p class="mut">Take your time. There is no time limit.</p><p><b>Write your full name:</b></p><input type="text" id="nm" maxlength="60" placeholder="Example: Ahmed Mohamed" autocomplete="off"><button id="go" disabled>Start the test</button></div>');
+  var nm=document.getElementById("nm"),go=document.getElementById("go");
+  nm.oninput=function(){go.disabled=nm.value.trim().length<2};
+  go.onclick=function(){S={name:nm.value.trim(),order:Q.map(function(_,i){return i}),i:0,ans:[],plays:0};question()};
+}
+
+function question(){
+  var q=Q[S.order[S.i]],x=q[3]||{};
+  var opts=shuffle(q[2].map(function(t,k){return{t:t,ok:k===0}}));
+  S.cur=opts;S.sel=null;S.plays=0;
+  var h='<div class="card"><div class="mut">Question '+(S.i+1)+' of '+Q.length+'</div><div class="bar"><i style="width:'+(S.i/Q.length*100)+'%"></i></div><span class="tag">'+q[0]+'</span>';
+  if(x.r)h+='<div class="read">'+esc(x.r)+'</div>';
+  if(x.a)h+='<button class="sec" id="pl">🔊 Listen</button><p class="mut" id="pc">You can listen 3 times.</p>';
+  h+='<h2>'+esc(q[1])+'</h2>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<button id="nx" disabled>'+(S.i===Q.length-1?"Finish":"Next")+'</button></div>';
+  el(h);
+  var opb=app.querySelectorAll(".opt"),nx=document.getElementById("nx");
+  opb.forEach(function(b){b.onclick=function(){opb.forEach(function(c){c.classList.remove("sel")});b.classList.add("sel");S.sel=+b.dataset.k;nx.disabled=false}});
+  nx.onclick=function(){S.ans.push({q:S.order[S.i],ok:S.cur[S.sel].ok,pick:S.cur[S.sel].t});S.i++;S.i<Q.length?question():finish()};
+  if(x.a){var pl=document.getElementById("pl");pl.onclick=function(){
+    if(S.plays>=3)return;
+    if(!window.speechSynthesis){document.getElementById("pc").textContent="Audio is not supported on this phone/browser.";return}
+    speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x.a);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u);
+    S.plays++;document.getElementById("pc").textContent=S.plays>=3?"No more plays.":"Plays left: "+(3-S.plays);if(S.plays>=3)pl.disabled=true}}
+}
+
+async function finish(){
+  var sec={};Q.forEach(function(q){sec[q[0]]=sec[q[0]]||{s:0,t:0};sec[q[0]].t++});
+  var tot=0;S.ans.forEach(function(a){if(a.ok){tot++;sec[Q[a.q][0]].s++}});
+  S.rec={name:S.name,score:tot,total:Q.length,sections:sec,date:new Date().toISOString(),
+    wrong:S.ans.filter(function(a){return!a.ok}).map(function(a){return(a.q+1)+". "+Q[a.q][1]+" → "+a.pick})};
+  send();
+}
+async function send(){
+  el('<div class="card"><h1>Saving…</h1><p class="mut">Please wait. Do not close this page.</p></div>');
+  try{
+    var r=await fetch(ENDPOINT,{method:"POST",body:JSON.stringify(S.rec)});var j=await r.json();if(!j.ok)throw 0;
+    el('<div class="card"><h1>Thank you, '+esc(S.name)+'! ✅</h1><p>You finished the test. Your answers were sent to your teacher, Ramiz.</p><p class="mut">He will tell you your result.</p></div>');
+  }catch(e){
+    el('<div class="card"><h1>Not sent ⚠️</h1><p>Check your internet and try again. Do not close this page.</p><button id="rt">Try again</button></div>');
+    document.getElementById("rt").onclick=send;
+  }
+}
+
+// ---- Admin page: add #admin to the end of the link ----
+function admin(){
+  el('<div class="card"><h1>Admin</h1><p>Password:</p><input type="password" id="pw"><button id="ok">Open results</button><p class="err" id="er"></p></div>');
+  document.getElementById("ok").onclick=async function(){
+    var er=document.getElementById("er");er.textContent="Loading…";
+    try{var r=await fetch(ENDPOINT+"?key="+encodeURIComponent(document.getElementById("pw").value));var j=await r.json();
+      if(!j.ok){er.textContent="Wrong password.";return}showRows(j.rows)}
+    catch(e){er.textContent="Could not load results."}};
+}
+function showRows(rows){
+  var h='<div class="card"><h1>Student results</h1><p class="mut">'+rows.length+' result(s), newest first</p>';
+  if(!rows.length)h+='<p>No results yet.</p>';
+  else{h+='<div class="tw"><table><tr><th>Name</th><th>Total</th><th>Grammar</th><th>Vocab</th><th>Reading</th><th>Listening</th><th>Date</th></tr>';
+    rows.forEach(function(r){h+='<tr><td>'+esc(r[1])+'</td><td><b>'+esc(r[2])+'</b></td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td><td>'+esc(r[6])+'</td><td>'+esc(new Date(r[0]).toLocaleString())+'</td></tr>'});
+    h+='</table></div>'}
+  h+='<button class="sec" id="bk">Back to test</button></div>';
+  el(h);document.getElementById("bk").onclick=function(){location.hash="";route()};
+}
+route();
+</script>
+</body>
+</html>";
+var app=document.getElementById("app");
+var S={name:"",order:[],i:0,ans:[],plays:0};
+function el(h){app.innerHTML=h}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function route(){location.hash==="#admin"?admin():home()}
+window.addEventListener("hashchange",route);
+
+function home(){
+  el('<div class="card"><h1>Welcome! 👋</h1><p>This is a short English test (30 questions). It has grammar, vocabulary, reading and listening.</p><p class="mut">Take your time. There is no time limit.</p><p><b>Write your full name:</b></p><input type="text" id="nm" maxlength="60" placeholder="Example: Ahmed Mohamed" autocomplete="off"><button id="go" disabled>Start the test</button></div>');
+  var nm=document.getElementById("nm"),go=document.getElementById("go");
+  nm.oninput=function(){go.disabled=nm.value.trim().length<2};
+  go.onclick=function(){S={name:nm.value.trim(),order:Q.map(function(_,i){return i}),i:0,ans:[],plays:0};question()};
+}
+
+function question(){
+  var q=Q[S.order[S.i]],x=q[3]||{};
+  var opts=shuffle(q[2].map(function(t,k){return{t:t,ok:k===0}}));
+  S.cur=opts;S.sel=null;S.plays=0;
+  var h='<div class="card"><div class="mut">Question '+(S.i+1)+' of '+Q.length+'</div><div class="bar"><i style="width:'+(S.i/Q.length*100)+'%"></i></div><span class="tag">'+q[0]+'</span>';
+  if(x.r)h+='<div class="read">'+esc(x.r)+'</div>';
+  if(x.a)h+='<button class="sec" id="pl">🔊 Listen</button><p class="mut" id="pc">You can listen 3 times.</p>';
+  h+='<h2>'+esc(q[1])+'</h2>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<button id="nx" disabled>'+(S.i===Q.length-1?"Finish":"Next")+'</button></div>';
+  el(h);
+  var opb=app.querySelectorAll(".opt"),nx=document.getElementById("nx");
+  opb.forEach(function(b){b.onclick=function(){opb.forEach(function(c){c.classList.remove("sel")});b.classList.add("sel");S.sel=+b.dataset.k;nx.disabled=false}});
+  nx.onclick=function(){S.ans.push({q:S.order[S.i],ok:S.cur[S.sel].ok,pick:S.cur[S.sel].t});S.i++;S.i<Q.length?question():finish()};
+  if(x.a){var pl=document.getElementById("pl");pl.onclick=function(){
+    if(S.plays>=3)return;
+    if(!window.speechSynthesis){document.getElementById("pc").textContent="Audio is not supported on this phone/browser.";return}
+    speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x.a);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u);
+    S.plays++;document.getElementById("pc").textContent=S.plays>=3?"No more plays.":"Plays left: "+(3-S.plays);if(S.plays>=3)pl.disabled=true}}
+}
+
+async function finish(){
+  var sec={};Q.forEach(function(q){sec[q[0]]=sec[q[0]]||{s:0,t:0};sec[q[0]].t++});
+  var tot=0;S.ans.forEach(function(a){if(a.ok){tot++;sec[Q[a.q][0]].s++}});
+  S.rec={name:S.name,score:tot,total:Q.length,sections:sec,date:new Date().toISOString(),
+    wrong:S.ans.filter(function(a){return!a.ok}).map(function(a){return(a.q+1)+". "+Q[a.q][1]+" → "+a.pick})};
+  send();
+}
+async function send(){
+  el('<div class="card"><h1>Saving…</h1><p class="mut">Please wait. Do not close this page.</p></div>');
+  try{
+    var r=await fetch(ENDPOINT,{method:"POST",body:JSON.stringify(S.rec)});var j=await r.json();if(!j.ok)throw 0;
+    el('<div class="card"><h1>Thank you, '+esc(S.name)+'! ✅</h1><p>You finished the test. Your answers were sent to your teacher, Ramiz.</p><p class="mut">He will tell you your result.</p></div>');
+  }catch(e){
+    el('<div class="card"><h1>Not sent ⚠️</h1><p>Check your internet and try again. Do not close this page.</p><button id="rt">Try again</button></div>');
+    document.getElementById("rt").onclick=send;
+  }
+}
+
+// ---- Admin page: add #admin to the end of the link ----
+function admin(){
+  el('<div class="card"><h1>Admin</h1><p>Password:</p><input type="password" id="pw"><button id="ok">Open results</button><p class="err" id="er"></p></div>');
+  document.getElementById("ok").onclick=async function(){
+    var er=document.getElementById("er");er.textContent="Loading…";
+    try{var r=await fetch(ENDPOINT+"?key="+encodeURIComponent(document.getElementById("pw").value));var j=await r.json();
+      if(!j.ok){er.textContent="Wrong password.";return}showRows(j.rows)}
+    catch(e){er.textContent="Could not load results."}};
+}
+function showRows(rows){
+  var h='<div class="card"><h1>Student results</h1><p class="mut">'+rows.length+' result(s), newest first</p>';
+  if(!rows.length)h+='<p>No results yet.</p>';
+  else{h+='<div class="tw"><table><tr><th>Name</th><th>Total</th><th>Grammar</th><th>Vocab</th><th>Reading</th><th>Listening</th><th>Date</th></tr>';
+    rows.forEach(function(r){h+='<tr><td>'+esc(r[1])+'</td><td><b>'+esc(r[2])+'</b></td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td><td>'+esc(r[6])+'</td><td>'+esc(new Date(r[0]).toLocaleString())+'</td></tr>'});
+    h+='</table></div>'}
+  h+='<button class="sec" id="bk">Back to test</button></div>';
+  el(h);document.getElementById("bk").onclick=function(){location.hash="";route()};
+}
+route();
+</script>
+</body>
+</html>
