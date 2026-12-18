@@ -112,7 +112,7 @@ function question(){
 async function finish(){
   var sec={};Q.forEach(function(q){sec[q[0]]=sec[q[0]]||{s:0,t:0};sec[q[0]].t++});
   var tot=0;S.ans.forEach(function(a){if(a.ok){tot++;sec[Q[a.q][0]].s++}});
-  S.rec={name:S.name,score:tot,total:Q.length,sections:sec,date:new Date().toISOString(),
+  S.rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:S.name,score:tot,total:Q.length,sections:sec,date:new Date().toISOString(),
     wrong:S.ans.filter(function(a){return!a.ok}).map(function(a){return(a.q+1)+". "+Q[a.q][1]+" → "+a.pick})};
   send();
 }
